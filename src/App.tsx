@@ -5,6 +5,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { Toaster } from '@/components/ui/Toaster'
 import { AuthPage } from '@/pages/AuthPage'
+import { AlertTriangle } from 'lucide-react'
 
 const LandingPage = lazy(() => import('@/pages/LandingPage').then((m) => ({ default: m.LandingPage })))
 const StorefrontPage = lazy(() => import('@/pages/StorefrontPage').then((m) => ({ default: m.StorefrontPage })))
@@ -51,6 +52,17 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col font-sans">
+      <div
+        role="status"
+        className="w-full bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2 text-center text-xs sm:text-[13px] font-medium"
+      >
+        <div className="max-w-5xl mx-auto flex items-center justify-center gap-2">
+          <AlertTriangle className="size-3.5 shrink-0 text-amber-600" />
+          <span>
+            <strong>Project Paused:</strong> This project is currently stopped — the WhatsApp gateway &amp; API have been turned off, so the live demo is unavailable.
+          </span>
+        </div>
+      </div>
       <Toaster />
       {!isStandaloneLayout && <Navbar />}
       <div className="flex-1 flex flex-col">
